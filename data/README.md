@@ -1,6 +1,6 @@
 # Data description
 
-The data files are **not included** in this repository; they were provided for the course. The workflow expects two CSV files in this format.
+The data files are **not included** in this repository. The workflow expects two CSV files in this format.
 
 ## Training file (500 rows)
 

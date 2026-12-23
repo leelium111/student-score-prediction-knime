@@ -5,7 +5,7 @@ I built a KNIME workflow that predicts final exam scores from study habits, then
 **Short answer:** attendance, quizzes completed, study hours and social media time explain most of the difference between students. My model predicts scores to within about **12 points** on average, against **20 points** for simply guessing the class average, a **41% smaller error** (R² = 0.64). Sleep and past GPA added nothing.
 
 **Tools:** KNIME Analytics Platform (Linear Regression, Feature Selection Loop, Rule Engine, One to Many), with a cross-check in Python (pandas, NumPy, Matplotlib)
-**Context:** HKUST coursework
+**Project type:** KNIME machine learning project
 **Files:** [KNIME workflow](workflow/student-score-prediction.knwf) · [Data description](data/README.md)
 
 ![The KNIME workflow](images/workflow.png)
@@ -16,7 +16,7 @@ I built a KNIME workflow that predicts final exam scores from study habits, then
 - **Prediction set:** 100 new students with the same columns but no score. The workflow predicts their scores.
 - **Features:** weekly study hours, attendance rate, sleep hours, past GPA, quizzes completed, social media hours, major (anonymised as M1–M4) and year of study (Year 1–4).
 
-The dataset was provided for the course and is **not shared in this repository**. [data/README.md](data/README.md) describes every column, so the workflow can be re-run on data in the same format.
+The dataset is **not shared in this repository**. [data/README.md](data/README.md) describes every column, so the workflow can be re-run on data in the same format.
 
 ## How the workflow works
 
@@ -78,7 +78,7 @@ These figures come from 5-fold cross-validation repeated 20 times. That's a more
 ## What this can't tell you
 
 - **Correlation isn't causation.** Students who attend more may also be more motivated. The model can't say that forcing attendance would raise scores.
-- **The data is probably synthetic**, so these effects describe this dataset, not HKUST students.
+- **The data is probably synthetic**, so these effects describe this dataset, not real students.
 - **Linear regression assumes straight-line effects.** For example, it assumes the 20th study hour helps as much as the 2nd.
 - **Year of study is coded as 1–4**, which assumes equal steps between years. Its effect is small (−1.2) and may be noise: average raw scores actually rise slightly from Year 1 to Year 4.
 - **Feature selection used one 80/20 split.** A different split could pick a slightly different set; the cross-validation check above suggests the result is stable.
