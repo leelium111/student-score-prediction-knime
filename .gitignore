@@ -1,0 +1,4 @@
+# The dataset is not shared publicly. Never commit data files.
+*.csv
+*.xlsx
+.DS_Store
